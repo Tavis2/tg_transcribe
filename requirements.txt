@@ -1,0 +1,11 @@
+beautifulsoup4>=4.12
+lxml>=5.0
+openai-whisper>=20240930
+psutil>=5.9
+
+# ВАЖНО для владельцев видеокарт NVIDIA:
+# openai-whisper тянет torch с обычного PyPI, а там лежит CPU-сборка.
+# Поставьте версию с CUDA ОТДЕЛЬНО, иначе всё будет считаться на процессоре:
+#   pip uninstall -y torch torchvision torchaudio
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# Проверить: python tg_transcribe.py --doctor
